@@ -1,16 +1,12 @@
+import AddTodo from "./AddTodo";
 import "./App.css";
-import { useSelector } from "react-redux";
+import TodoList from "./TodoList";
 
 function App() {
-  //4. получаем тудушки из redux, тут используем хук useSelector
-  const todos = useSelector((state) => state.todos.items);
   return (
     <>
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>{todo.text}</li>
-        ))}
-      </ul>
+      <AddTodo />
+      <TodoList />
     </>
   );
 }

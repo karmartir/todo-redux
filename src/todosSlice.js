@@ -21,10 +21,17 @@ const todosSlice = createSlice({
       const todo = state.items.find((el) => el.id === action.payload);
       if (todo) todo.completed = !todo.completed;
     },
+    editTodo(state, action) {
+      const { id, text } = action.payload;
+      const todo = state.items.find((el) => el.id === id);
+      if (todo) {
+        todo.text = text;
+      }
+    },
     deleteTodo(state, action) {
       state.items = state.items.filter((el) => el.id !== action.payload);
     },
   },
 });
-export const { addTodo, toggleTodo, deleteTodo } = todosSlice.actions;
+export const { addTodo, toggleTodo, deleteTodo, editTodo } = todosSlice.actions;
 export default todosSlice.reducer;

@@ -1,24 +1,30 @@
-import { createSlice } from "@reduxjs/toolkit"
+// 2. это наш слайс, тут state, редюсеры (мозги и логика тудушек).
+// т.к. слайс позволяет мутации логика отличается от оригинальной нашей реактовской
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-    items: []
-}
+  items: [{ id: "1", text: "test todo hardcoded", completed: false }],
+};
 
 const todosSlice = createSlice({
-    name: "todos",
-    initialState,
-    reducers: {
-        addTodo(state, action){
-            state.items.push({
-                id: crypto.randomUUID(),
-                text: action.payload,
-                completed: false
-            })
-        },
-        toggleTodo(state, action){
-            const todo = state.items.find(el => el.id === action.payload)
-            if(todo) todo.completed = !todo.completed;
-        },
-        deleteTodo(state, action)
-    }
-})
+  name: "todos",
+  initialState,
+  reducers: {
+    addTodo(state, action) {
+      state.items.push({
+        id: crypto.randomUUID(),
+        text: action.payload,
+        completed: false,
+      });
+    },
+    toggleTodo(state, action) {
+      const todo = state.items.find((el) => el.id === action.payload);
+      if (todo) todo.completed = !todo.completed;
+    },
+    deleteTodo(state, action) {
+      state.items = state.items.filter((el) => el.id !== action.payload);
+    },
+  },
+});
+export const { addTodo, toggleTodo, deleteTodo } = todosSlice.actions;
+export default todosSlice.reducer;

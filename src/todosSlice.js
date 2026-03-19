@@ -3,7 +3,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  items: [{ id: "1", text: "test todo hardcoded", completed: false }],
+  items: JSON.parse(localStorage.getItem("todos")) || [
+    { id: "1", text: "sample todo", completed: false },
+  ],
 };
 
 const todosSlice = createSlice({

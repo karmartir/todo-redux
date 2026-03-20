@@ -1,18 +1,50 @@
-# React + Vite
+# ✅ Todo App — Redux Toolkit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal but fully functional todo list app built from scratch to practice real-world Redux Toolkit patterns — slices, actions, selectors, and custom middleware for persistence.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add, complete, and delete todos
+- State persisted across page reloads via a custom `localStorage` middleware
+- Built with React 19 and the React Compiler enabled
 
-## React Compiler
+---
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 🛠️ Tech Stack
 
-Note: This will impact Vite dev & build performances.
+| | |
+|---|---|
+| Framework | React 19 |
+| State management | Redux Toolkit (`createSlice`, `configureStore`) |
+| React-Redux | `useSelector`, `useDispatch` |
+| Persistence | Custom `localStorage` middleware |
+| Build tool | Vite |
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📦 Getting Started
+```bash
+git clone https://github.com/karmartir/todo-with-redux-tool-kit.git
+cd todo-with-redux-tool-kit
+npm install
+npm run dev
+```
+
+---
+
+## 🔑 Key Implementation Details
+
+**Redux slice** — all todo logic (add, toggle, delete) lives in a single `createSlice` with typed actions, no boilerplate.
+
+**Custom localStorage middleware** — instead of reaching for a third-party library, a hand-written Redux middleware intercepts every action and syncs the store to `localStorage`, so todos survive page reloads.
+
+**React Compiler** — the project runs with the experimental React Compiler (`babel-plugin-react-compiler`), removing the need for manual `useMemo`/`useCallback` optimisation.
+
+---
+
+## 📚 What I Practised
+
+- Setting up Redux Toolkit from scratch (`configureStore`, `createSlice`)
+- Connecting React components to the store with `useSelector` and `useDispatch`
+- Writing custom Redux middleware for side effects
+- Working with React 19 and the React Compiler
